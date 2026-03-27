@@ -64,18 +64,18 @@ public static class HelperMethods
     internal static List<string> GetNullSeparatedStrings(int numberOfNames, BinaryReader b)
     {
         List<string> names = [];
-        StringBuilder builder = new();
+        var bytes = new System.Collections.Generic.List<byte>();
 
         for (int i = 0; i < numberOfNames; i++)
         {
-            char c = b.ReadChar();
-            while (c != 0)
+            bytes.Clear();
+            byte by = b.ReadByte();
+            while (by != 0)
             {
-                builder.Append(c);
-                c = b.ReadChar();
+                bytes.Add(by);
+                by = b.ReadByte();
             }
-            names.Add(builder.ToString());
-            builder.Clear();
+            names.Add(System.Text.Encoding.UTF8.GetString(bytes.ToArray()));
         }
 
         return names;

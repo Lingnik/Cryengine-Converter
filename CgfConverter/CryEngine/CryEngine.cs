@@ -166,7 +166,7 @@ public partial class CryEngine
                         ParentNodeIndex = node.ParentIndex,
                         ParentNodeID = node.ParentIndex == 0xffff ? -1 : node.ParentIndex,
                         NumChildren = node.NumberOfChildren,
-                        MaterialID = node.GeometryType == IvoGeometryType.Geometry ? materialTable[index] : 0,
+                        MaterialID = node.GeometryType == IvoGeometryType.Geometry && index < materialTable.Count ? materialTable[index] : 0,
                         Transform = node.BoneToWorld.ConvertToLocalTransformMatrix(),
                         ChunkType = ChunkType.Node,
                         ID = (int)node.Id,
@@ -184,7 +184,7 @@ public partial class CryEngine
                 foreach (var node in Nodes)
                 {
                     var index = Nodes.IndexOf(node);
-                    if (node.ParentNodeIndex != 0xFFFF)
+                    if (node.ParentNodeIndex != 0xFFFF && node.ParentNodeIndex < Nodes.Count)
                         node.ParentNode = Nodes[node.ParentNodeIndex];
                     else
                         RootNode = node; // hopefully there is just one
